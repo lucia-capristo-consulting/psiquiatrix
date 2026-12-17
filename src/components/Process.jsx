@@ -9,7 +9,9 @@ const steps = [
   },
   {
     n: '02',
-    t: 'Una profesional te llama',
+    // No prometer quién hace el primer contacto ni por qué canal: muchas veces
+    // lo hace la secretaría, y por WhatsApp (habitualmente no se llama).
+    t: 'Te contactamos',
     b: 'Evaluamos si Psiquiatrix es lo que tu situación necesita. Si no, también te orientamos.',
   },
   {
