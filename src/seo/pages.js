@@ -1,6 +1,7 @@
 import { medicalClinicSchema, psicologosServiceSchema, physicianSchema } from './schema.js';
 import { OG_IMAGE, imagenOg } from './site.js';
 import { TARJETAS } from '../contenido/tarjetas.js';
+import { BUSQUEDA_ABIERTA } from '../contenido/sumate.js';
 
 // Fuente unica de verdad del SEO por ruta. La consumen dos cosas:
 //   1. Los componentes de pagina, via <Seo {...pageByPath('/...')} />
@@ -56,14 +57,26 @@ export const PAGES = [
     title: 'Trabajá con nosotros: psiquiatras y residentes | PsiquiatriX',
     // Sin "supervision": se saco del cuerpo de la pagina a pedido de las
     // directoras y habia quedado solo aca, que es el texto que mas circula.
-    description:
-      'Buscamos psiquiatras y residentes de psiquiatría desde segundo año para atención online, con ateneos quincenales y dirección clínica. Un equipo donde la experiencia se transmite.',
-    ogImage: imagenOg({
-      archivo: 'og-sumate.jpg',
-      width: 1200,
-      height: 630,
-      alt: 'PsiquiatriX busca psiquiatras y residentes para atención online.',
-    }),
+    //
+    // Descripcion e imagen dependen del modo de la pagina (BUSQUEDA_ABIERTA,
+    // en src/contenido/sumate.js). Sin busquedas, un "Buscamos" en el preview
+    // de WhatsApp contradiria al cartel de la pagina.
+    description: BUSQUEDA_ABIERTA
+      ? 'Buscamos psiquiatras y residentes de psiquiatría desde segundo año para atención online, con ateneos quincenales y dirección clínica. Un equipo donde la experiencia se transmite.'
+      : 'Psiquiatras y residentes de psiquiatría desde segundo año, en atención online, con ateneos quincenales y dirección clínica. Recibimos postulaciones para próximas búsquedas.',
+    ogImage: BUSQUEDA_ABIERTA
+      ? imagenOg({
+          archivo: 'og-sumate.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'PsiquiatriX busca psiquiatras y residentes para atención online.',
+        })
+      : imagenOg({
+          archivo: 'og-sumate-sin-busqueda.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'PsiquiatriX — Sumate a un equipo donde la experiencia se transmite.',
+        }),
   },
 ];
 

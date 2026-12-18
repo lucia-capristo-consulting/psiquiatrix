@@ -95,6 +95,23 @@ const PIEZAS = [
     url: 'www.psiquiatrix.ar/sumate',
   },
   {
+    // La de /sumate SIN busquedas activas (BUSQUEDA_ABIERTA = false). Un
+    // "Buscamos" en el preview contradiria al cartel de la pagina, asi que
+    // lleva el H1, que vale en los dos modos. Misma composicion que la otra.
+    archivo: 'public/og-sumate-sin-busqueda.jpg',
+    cuerpo: 46,
+    conLogo: true,
+    lineas: [
+      [{ texto: 'Sumate a un equipo donde', estilo: 'serif', color: GRAPHITE }],
+      [
+        { texto: 'la experiencia ', estilo: 'serif', color: GRAPHITE },
+        { texto: 'se transmite', estilo: 'serifItalica', color: ACCENT },
+        { texto: '.', estilo: 'serif', color: GRAPHITE },
+      ],
+    ],
+    url: 'www.psiquiatrix.ar/sumate',
+  },
+  {
     archivo: 'public/og-psiquiatrix-psicologos.jpg',
     conLogo: false,
     // El H1 de /psicologos, con el mismo tratamiento que en la web: la "x"

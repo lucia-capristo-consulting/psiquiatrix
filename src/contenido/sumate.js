@@ -1,20 +1,33 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // CONVOCATORIA: TEXTOS DE /sumate
 //
-// La página es PERMANENTE. No se despublica cuando se cubren los puestos: se
-// cambia `BUSQUEDA_ABIERTA` a false y el cartel de arriba pasa a decir que no
-// hay búsquedas abiertas. Así sigue recibiendo candidaturas espontáneas en vez
-// de quedar vieja o desaparecer.
+// La página es PERMANENTE. No se despublica cuando se cubren los puestos: tiene
+// dos modos y se pasa de uno a otro cambiando `BUSQUEDA_ABIERTA`.
+//
+//   true   CON BÚSQUEDA ACTIVA. Cartel lleno en terracota ("Búsqueda abierta")
+//          y la bajada invita: "Buscamos psiquiatras…".
+//   false  SIN BÚSQUEDAS ACTIVAS. Cartel delineado en gris ("Sin búsquedas
+//          activas"), la bajada describe en vez de convocar ("Trabajamos
+//          con…") y debajo del cartel se aclara que igual se reciben
+//          postulaciones. Así la página sigue juntando candidaturas
+//          espontáneas en vez de quedar vieja o desaparecer.
+//
+// El modo también cambia lo que se ve al compartir el link (WhatsApp, etc.):
+// la descripción y la imagen. Eso está en src/seo/pages.js y toma este mismo
+// valor, así que no hay que tocar nada más.
 //
 // Cada texto entre comillas se edita libremente. Las listas son un renglón por
 // ítem: para sumar uno, se agrega otra línea con su coma al final.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const BUSQUEDA_ABIERTA = true;
+export const BUSQUEDA_ABIERTA = false;
 
 export const ESTADO = {
   abierta: 'Búsqueda abierta',
-  cerrada: 'Sin búsquedas abiertas por ahora',
+  cerrada: 'Sin búsquedas activas',
+  // Sólo sin búsquedas, debajo del cartel. Sin esta línea, el formulario de
+  // más abajo parece cerrado y deja de llegar gente.
+  notaCerrada: 'Igual podés dejarnos tu postulación: la tenemos en cuenta para las próximas.',
 };
 
 export const HERO = {
@@ -25,8 +38,14 @@ export const HERO = {
     ['Sumate a un equipo donde'],
     ['la experiencia ', { acento: 'se transmite' }, '.'],
   ],
-  bajada:
-    'Buscamos psiquiatras y residentes de psiquiatría desde segundo año para atender pacientes derivados por la institución. Vas a llevar tus propios tratamientos, con ateneos quincenales y la dirección clínica de dos psiquiatras con más de treinta años de práctica.',
+  // Una por modo. Va justo arriba del cartel: sin búsquedas, un "Buscamos"
+  // lo contradiría. Si se cambia algo del resto de la frase, cambiarlo en las dos.
+  bajada: {
+    abierta:
+      'Buscamos psiquiatras y residentes de psiquiatría desde segundo año para atender pacientes derivados por la institución. Vas a llevar tus propios tratamientos, con ateneos quincenales y la dirección clínica de dos psiquiatras con más de treinta años de práctica.',
+    cerrada:
+      'Trabajamos con psiquiatras y residentes de psiquiatría desde segundo año, que atienden pacientes derivados por la institución. Vas a llevar tus propios tratamientos, con ateneos quincenales y la dirección clínica de dos psiquiatras con más de treinta años de práctica.',
+  },
 };
 
 export const DIRECCION = {

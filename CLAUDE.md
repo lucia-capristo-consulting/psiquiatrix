@@ -93,7 +93,12 @@ Para agregar una página: sumarla a `PAGES` en `pages.js`, agregar su regla en `
 
 Página para reclutar psiquiatras, con su texto en `src/contenido/sumate.js`.
 
-**Es permanente, no una búsqueda puntual.** Cuando se cubren los puestos no se despublica: se cambia `BUSQUEDA_ABIERTA` a `false` y el cartel del encabezado pasa a decir que no hay búsquedas abiertas. Así sigue recibiendo candidaturas espontáneas en vez de quedar vieja.
+**Es permanente, no una búsqueda puntual.** Cuando se cubren los puestos no se despublica: tiene dos modos y se pasa de uno a otro con `BUSQUEDA_ABIERTA` (en `sumate.js`). Así sigue recibiendo candidaturas espontáneas en vez de quedar vieja.
+
+- **Con búsqueda activa** (`true`): cartel lleno en terracota ("Búsqueda abierta"), bajada que convoca ("Buscamos psiquiatras…"), preview `og-sumate.jpg` ("Buscamos psiquiatras y residentes").
+- **Sin búsquedas activas** (`false`, desde el 18/12/2026): cartel delineado en gris ("Sin búsquedas activas"), bajada que describe ("Trabajamos con…"), una línea bajo el cartel que aclara que igual se reciben postulaciones, y preview `og-sumate-sin-busqueda.jpg` (con el H1).
+
+Lo que cambia con el modo **no se toca en ningún otro lado**: los textos de los dos están en `sumate.js` y la descripción y la imagen del preview en `pages.js`, que leen el mismo valor. La bajada tiene que concordar con el cartel, que va justo debajo: un "Buscamos" arriba de "Sin búsquedas activas" se lee como un error.
 
 Va **fuera del `Layout`**, con una cabecera propia mínima y el `Footer` del sitio: el nav conmuta por audiencia y sus anclas no existen acá. A propósito **no está en el menú** — un "trabajá con nosotros" arriba le cambia el tono a un sitio que le habla a pacientes. Sí está en el **pie**, y la diferencia no es de grado: el menú declara para qué sirve el sitio, el pie declara qué tiene la institución. Por eso el rótulo es "Trabajá con nosotros", el más convencional que hay: a un paciente que llega al pie le resbala porque lo vio en todos lados, mientras que "Sumate" es la palabra que lo detendría.
 
