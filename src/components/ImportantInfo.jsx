@@ -33,7 +33,7 @@ export default function ImportantInfo() {
             <span aria-hidden className="block w-6 h-px bg-accent mb-4" />
             <p className="text-[14.5px] md:text-[15px] leading-[1.55] text-graphite font-medium m-0">
               Atendemos exclusivamente a personas{' '}
-              <strong className="font-semibold">mayores de 18 años</strong>.
+              <strong className="font-semibold">mayores de 20 años</strong>.
             </p>
             <p className="text-[14.5px] md:text-[15px] leading-[1.55] text-graphite font-medium m-0 mt-3.5">
               Brindamos atención a pacientes de todo el mundo.
